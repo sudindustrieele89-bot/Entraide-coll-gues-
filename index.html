@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Partenariats locaux — Sud Industrie ELE89</title>
+<title>Sud Industrie ELE89 — Outil des délégués</title>
 <style>
   :root{
     --sud-red:#c8102e;
@@ -19,7 +19,7 @@
     background:var(--sud-grey);
     color:var(--sud-dark);
     line-height:1.5;
-    padding-bottom:60px;
+    padding-bottom:80px;
   }
   header{
     background:var(--sud-dark);
@@ -32,160 +32,893 @@
     border-bottom:3px solid var(--sud-yellow);
   }
   .header-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:0 auto;}
-  .logo-text{font-weight:800;font-size:15px;color:var(--sud-yellow);}
-  .logo-sub{font-size:11px;color:#ccc;}
-  .mode-btn{
+  .logo-area{display:flex;align-items:center;gap:10px;}
+  .logo-img{height:44px;width:auto;border-radius:6px;}
+  .logo-text{font-weight:800;font-size:15px;line-height:1.2;color:var(--sud-yellow);}
+  .logo-sub{font-size:11px;color:#ccc;font-weight:400;}
+  .admin-btn{
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
     color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;
   }
-  .mode-btn:hover{background:rgba(255,255,255,.25);}
+  .admin-btn:hover{background:rgba(255,255,255,.25);}
 
   main{max-width:900px;margin:0 auto;padding:18px;}
-  h1{font-size:20px;margin-bottom:6px;}
-  .subtitle{font-size:13px;color:#666;margin-bottom:16px;}
+  .intro{
+    background:#fff;border-radius:12px;padding:18px;margin-bottom:18px;
+    border-left:4px solid var(--sud-yellow);
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+  }
+  .intro h1{font-size:19px;margin-bottom:6px;}
+  .intro p{font-size:13.5px;color:#444;margin-bottom:5px;}
+  .intro .signature{font-size:11.5px;color:#888;margin-top:10px;font-style:italic;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+  .card{
+    background:#fff;border-radius:12px;padding:16px;cursor:pointer;
+    border:1px solid var(--sud-border);
+    transition:all .2s;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .card:hover{border-color:var(--sud-yellow);transform:translateY(-2px);box-shadow:0 4px 14px rgba(245,196,0,.25);}
+  .card-icon{font-size:24px;}
+  .card h3{font-size:14.5px;font-weight:700;}
+  .card p{font-size:12.5px;color:#666;flex:1;}
+  .card.anonyme{border-color:#90caf9;background:#f3f9ff;}
+  .card.anonyme:hover{border-color:#42a5f5;box-shadow:0 4px 14px rgba(66,165,245,.25);}
+
+  .section{display:none;background:#fff;border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .section.active{display:block;}
+  .section h2{font-size:17px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--sud-yellow);}
+  .back-btn{
+    background:none;border:none;color:var(--sud-red);font-weight:600;
+    cursor:pointer;font-size:13.5px;margin-bottom:10px;padding:0;
+  }
+  .back-btn:hover{text-decoration:underline;}
+
+  .accordion{border:1px solid var(--sud-border);border-radius:8px;margin-bottom:8px;overflow:hidden;}
+  .accordion-header{
+    background:var(--sud-grey);padding:11px 13px;cursor:pointer;font-weight:600;font-size:13.5px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .accordion-header:hover{background:#eaeaea;}
+  .accordion-content{display:none;padding:13px;font-size:13.5px;background:#fff;}
+  .accordion.open .accordion-content{display:block;}
+  .accordion-header .arrow{transition:transform .2s;font-size:16px;}
+  .accordion.open .arrow{transform:rotate(90deg);}
+
+  label{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px;margin-top:10px;}
+  input,select,textarea{
+    width:100%;padding:9px;border:1px solid var(--sud-border);border-radius:6px;
+    font-size:13.5px;font-family:inherit;background:#fff;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--sud-yellow);border-color:var(--sud-yellow);}
+  .btn{
+    background:var(--sud-red);color:#fff;border:none;padding:10px 16px;
+    border-radius:6px;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:12px;
+  }
+  .btn:hover{background:#a00d25;}
+  .btn.secondary{background:#444;}
+  .btn.secondary:hover{background:#222;}
+  .btn.small{padding:6px 10px;font-size:12px;margin-top:0;}
+  .btn.anonyme{background:#1565c0;}
+  .btn.anonyme:hover{background:#0d47a1;}
+
+  .letter-output{
+    background:var(--sud-grey);border:1px dashed #bbb;border-radius:8px;
+    padding:14px;margin-top:14px;font-family:Georgia,serif;font-size:13.5px;white-space:pre-wrap;
+    line-height:1.65;
+  }
+
+  .partner-card{
+    border:1px solid var(--sud-border);border-radius:8px;padding:13px;margin-bottom:10px;
+  }
+  .partner-card h4{font-size:14.5px;margin-bottom:3px;}
+  .partner-card .tag{
+    display:inline-block;background:var(--sud-grey);padding:2px 8px;
+    border-radius:10px;font-size:10.5px;margin-right:5px;margin-bottom:5px;
+  }
+  .partner-card .offer{color:var(--sud-green);font-weight:700;font-size:13.5px;margin-top:5px;}
+  .partner-card .meta{font-size:11.5px;color:#666;margin-top:5px;}
+
+  .contact-row{
+    display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--sud-border);
+    font-size:13.5px;flex-wrap:wrap;gap:5px;
+  }
+  .contact-row a{color:var(--sud-red);text-decoration:none;font-weight:600;}
+
+  .admin-panel{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
+    z-index:200;align-items:center;justify-content:center;padding:16px;
+  }
+  .admin-panel.active{display:flex;}
+  .admin-box{
+    background:#fff;border-radius:12px;padding:20px;max-width:640px;width:100%;
+    max-height:90vh;overflow-y:auto;
+  }
+  .admin-box h2{font-size:17px;margin-bottom:10px;}
+  .admin-box .close{float:right;background:none;border:none;font-size:22px;cursor:pointer;color:#666;}
 
   .notice{
     background:#fff8e1;border:1px solid #ffe082;color:#6d4c00;
-    padding:10px;border-radius:6px;font-size:12px;margin-bottom:16px;
+    padding:9px;border-radius:6px;font-size:11.5px;margin-top:10px;
+  }
+  .notice.warning{
+    background:#ffebee;border-color:#ef9a9a;color:#b71c1c;
+  }
+  .notice.info{
+    background:#e3f2fd;border-color:#90caf9;color:#0d47a1;
+  }
+  .notice.anonyme{
+    background:#e8f5e9;border-color:#a5d6a7;color:#1b5e20;
   }
 
-  .partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+  .badge-sud{
+    display:inline-block;background:var(--sud-yellow);color:#000;
+    font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:4px;
+  }
+  .badge-example{
+    display:inline-block;background:#eee;color:#666;
+    font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;margin-right:4px;
+  }
 
-  .partner-card{
-    background:#fff;border:1px solid var(--sud-border);border-radius:12px;padding:16px;
-    box-shadow:0 1px 4px rgba(0,0,0,.06);
+  footer{
+    background:var(--sud-dark);color:#aaa;padding:18px;text-align:center;
+    font-size:11.5px;margin-top:36px;
+    border-top:3px solid var(--sud-yellow);
   }
-  .partner-card h4{font-size:15.5px;margin-bottom:4px;}
-  .partner-card .tag{
-    display:inline-block;background:var(--sud-grey);padding:2px 8px;
-    border-radius:10px;font-size:10.5px;margin-bottom:8px;
-  }
-  .partner-card .offer{color:var(--sud-green);font-weight:700;font-size:14.5px;margin:6px 0;}
-  .partner-card .info{font-size:12.5px;color:#555;margin:2px 0;}
-  .partner-card .tel{display:inline-block;margin-top:8px;color:var(--sud-red);font-weight:700;text-decoration:none;font-size:13px;}
-  .partner-card .tel:hover{text-decoration:underline;}
+  footer strong{color:var(--sud-yellow);}
 
-  .back-link{
-    display:inline-block;margin-top:16px;color:var(--sud-red);font-weight:600;
-    text-decoration:none;font-size:13px;
-  }
-  .back-link:hover{text-decoration:underline;}
+  .admin-section{border-top:1px solid #ddd;margin-top:16px;padding-top:12px;}
+  .admin-section h3{font-size:14px;margin-bottom:6px;}
 
-  /* MODE AFFICHAGE LOCAL */
-  body.local-mode{background:#000;color:#fff;padding-bottom:0;overflow:hidden;}
-  body.local-mode header{display:none;}
-  body.local-mode main{max-width:100%;padding:20px 30px;}
-  body.local-mode h1, body.local-mode .subtitle, body.local-mode .notice, body.local-mode .back-link{display:none;}
-  body.local-mode .partner-grid{
-    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-    gap:18px;
+  .anonyme-box{
+    background:#f3f9ff;border:1px solid #90caf9;border-radius:8px;padding:14px;margin:12px 0;
+    font-size:13px;color:#0d47a1;
   }
-  body.local-mode .partner-card{
-    background:#111;border:2px solid var(--sud-yellow);color:#fff;
-    padding:20px;
-  }
-  body.local-mode .partner-card h4{color:var(--sud-yellow);font-size:17px;}
-  body.local-mode .partner-card .tag{background:#222;color:#ccc;}
-  body.local-mode .partner-card .offer{color:#66bb6a;font-size:16px;}
-  body.local-mode .partner-card .info{color:#ddd;}
-  body.local-mode .partner-card .tel{color:#ff8a80;}
-
-  .local-exit{
-    display:none;position:fixed;top:10px;right:10px;z-index:300;
-    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
-    color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;
-  }
-  body.local-mode .local-exit{display:block;}
-  .local-exit:hover{background:rgba(255,255,255,.25);}
 </style>
 </head>
 <body>
 
-<button class="local-exit" onclick="exitLocalMode()">✕ Quitter le mode affichage</button>
-
 <header>
   <div class="header-top">
-    <div>
-      <div class="logo-text">Sud Industrie ELE89</div>
-      <div class="logo-sub">Partenariats locaux</div>
+    <div class="logo-area">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23f5c400'/%3E%3Ctext x='50' y='42' text-anchor='middle' font-size='16' font-weight='900' fill='%23000'%3EVOTER SUD%3C/text%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='26' font-weight='900' fill='%232244cc'%3EAGIR%3C/text%3E%3Ctext x='50' y='78' text-anchor='middle' font-size='12' font-weight='700' fill='%23000'%3EIndustrie%3C/text%3E%3Ctext x='50' y='90' text-anchor='middle' font-size='9' fill='%232244cc'%3EELE%3C/text%3E%3C/svg%3E" alt="Logo Sud Industrie ELE89" class="logo-img">
+      <div>
+        <div class="logo-text">Sud Industrie ELE89</div>
+        <div class="logo-sub">L'outil de vos délégués syndicaux</div>
+      </div>
     </div>
-    <button class="mode-btn" onclick="enterLocalMode()">🖥️ Mode affichage local</button>
+    <button class="admin-btn" onclick="openAdmin()">⚙️ Admin</button>
   </div>
 </header>
 
 <main>
-  <h1>🤝 Partenariats locaux</h1>
-  <p class="subtitle">Des commerçants de la région qui te font un avantage. <strong>Ouvert à tous les collègues</strong>, pas seulement aux adhérents. Présente le QR code de l'outil ou dis que tu viens de la part de Sud Industrie ELE89.</p>
-
-  <div class="notice">
-    ⚠️ <strong>Exemples fictifs.</strong> Les fiches ci-dessous sont des exemples pour te montrer le format. Les vrais partenaires seront ajoutés au fur et à mesure par tes délégués.
+  <div class="intro">
+    <h1>Bienvenue, collègue 👋</h1>
+    <p>Cet outil est <strong>le vôtre</strong>. Il est proposé par tes délégués syndicaux <strong>Sud Industrie ELE89</strong> pour t'aider à trouver tes droits, simplifier tes démarches, et profiter d'avantages négociés avec des commerçants de la région.</p>
+    <p>🔒 <strong>Anonymat total :</strong> cet outil ne collecte aucune donnée. Tout ce que tu saisis reste sur ton téléphone, rien n'est envoyé à un serveur.</p>
+    <p class="signature">Contenu sous la responsabilité de Sud Industrie ELE89 — conformément à l'article L2142-6 du Code du travail.</p>
   </div>
 
-  <div class="partner-grid" id="partner-grid"></div>
+  <!-- ACCUEIL -->
+  <div id="home" class="grid">
+    <div class="card" onclick="show('droits')">
+      <div class="card-icon">⚖️</div>
+      <h3>Vos droits</h3>
+      <p>Code du travail + convention collective IDCC 200 (frigorifique) : ce que dit la loi, expliqué simplement.</p>
+    </div>
+    <div class="card" onclick="show('securite')">
+      <div class="card-icon">🦺</div>
+      <h3>Sécurité & santé</h3>
+      <p>Accident du travail, danger, risques psychosociaux, EPI : que faire et qui contacter.</p>
+    </div>
+    <div class="card" onclick="show('demarches')">
+      <div class="card-icon">📋</div>
+      <h3>Démarches administratives</h3>
+      <p>CAF, CPAM, impôts, mairie, France Travail : des modèles pour ne plus perdre de temps.</p>
+    </div>
+    <div class="card" onclick="show('courrier')">
+      <div class="card-icon">✉️</div>
+      <h3>Générateur de courriers</h3>
+      <p>Réponds à quelques questions, on prépare ton courrier prêt à envoyer.</p>
+    </div>
+    <div class="card" onclick="window.location.href='partenariats.html'">
+      <div class="card-icon">🤝</div>
+      <h3>Partenariats locaux</h3>
+      <p>Des commerçants de la région qui te font un avantage, pour tous les collègues.</p>
+    </div>
+    <div class="card" onclick="show('contacts')">
+      <div class="card-icon">📞</div>
+      <h3>Contacts délégués</h3>
+      <p>Qui contacter selon ton problème, permanences, réunions.</p>
+    </div>
+    <div class="card anonyme" onclick="openBouclier()">
+      <div class="card-icon">🛡️</div>
+      <h3>Signaler anonymement</h3>
+      <p>Un problème que tu n'oses pas signaler directement ? Bouclier Salarié est <strong>100% anonyme</strong>.</p>
+    </div>
+  </div>
 
-  <a href="index.html" class="back-link">← Retour à l'outil principal</a>
+  <!-- DROITS -->
+  <div id="droits" class="section">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2>⚖️ Vos droits — Code du travail & IDCC 200</h2>
+
+    <div class="notice warning">
+      ⚠️ <strong>Information à titre indicatif.</strong> Les fiches ci-dessous sont basées sur la convention collective IDCC 200 (exploitations frigorifiques) et le Code du travail. <strong>Elles peuvent être différentes de ton accord d'entreprise.</strong> En cas de doute, <strong>rapproche-toi de tes délégués syndicaux</strong> : ils vérifieront ce qui s'applique réellement dans ton établissement.
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Arrêt maladie : droits et obligations <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>Code du travail :</strong> prévenir l'employeur le jour même, transmettre l'arrêt à la CPAM et à l'employeur sous 48 heures.</p>
+        <p><strong>IDCC 200 (indicatif) :</strong> maintien de salaire selon ancienneté et convention. Vérifie auprès de tes délégués pour les modalités exactes (indemnité complémentaire, carence, etc.).</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Congés payés : acquisition et prise <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>Code du travail :</strong> 2,5 jours ouvrables par mois de travail effectif (30 jours/an). Congé principal entre le 1er mai et le 31 octobre.</p>
+        <p><strong>IDCC 200 (indicatif) :</strong> vérifie les dispositions spécifiques sur la période de prise et l'ordre des départs (affichage, ancienneté).</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Temps de travail et heures supplémentaires <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>Code du travail :</strong> durée légale 35h/semaine. Heures sup majorées (25% puis 50%). Pause de 20 min après 6h consécutives. Repos quotidien de 11h minimum.</p>
+        <p><strong>IDCC 200 (indicatif) :</strong> vérifie les modalités d'annualisation ou d'aménagement du temps de travail prévues par ton entreprise.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Prime de froid (IDCC 200) <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>IDCC 200, annexe II, article 13 (indicatif) :</strong> prime versée aux ouvriers/employés réalisant des travaux au froid.</p>
+        <p>— Température ambiante habituelle entre <strong>-5°C et +2°C</strong> : prime forfaitaire de <strong>37 €</strong> (valeur 2025).<br>
+        — Température ambiante habituelle <strong>inférieure à -5°C</strong> : prime forfaitaire de <strong>92 €</strong> (valeur 2025).</p>
+        <p>Condition : au moins 8 jours par mois dans ces conditions. Vérifie l'avenant en vigueur auprès de tes délégués.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Salaires minima IDCC 200 (avenant 2026) <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>À compter du 1er mars 2026</strong> (avenant n° 103, indicatif), salaires mensuels minima garantis (base 151,67h) :</p>
+        <p>Coefficient 125 : 1 850,19 € · 145 : 1 870,09 € · 175 : 1 900,70 € · 205 : 2 023,12 € · 245 : 2 177,69 € · 305 : 2 690,36 € · 405 : 3 377,48 € · 505 : 4 225,30 € · 605 : 5 068,52 € · 705 : 5 914,80 €.</p>
+        <p>Vérifie ton coefficient sur ta fiche de paie et compare. <strong>Rapproche-toi de tes délégués si tu as un doute.</strong></p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Démission : préavis et procédure <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>Code du travail :</strong> démission possible à tout moment. Préavis selon convention ou contrat (souvent 1 à 3 mois pour cadres). Lettre recommandée avec AR ou remise en main propre contre décharge.</p>
+        <p><strong>IDCC 200 (indicatif) :</strong> vérifie les durées de préavis prévues pour ta catégorie (ouvrier, employé, technicien, cadre).</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Événements familiaux : jours accordés <span class="badge-sud">indicatif</span><span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>Code du travail :</strong> mariage 4 jours, naissance 3 jours, décès enfant 5 jours, décès conjoint 3 jours, décès parent 3 jours. S'ajoutent aux congés payés.</p>
+        <p><strong>IDCC 200 (indicatif) :</strong> vérifie les dispositions plus favorables éventuelles dans la convention ou ton accord d'entreprise.</p>
+      </div>
+    </div>
+
+    <div class="notice info">💡 <strong>Ton accord d'entreprise est différent ?</strong> Un accord d'entreprise peut prévoir des dispositions plus favorables que la convention. Signale-le à tes délégués : l'admin peut ajouter une fiche spécifique.</div>
+  </div>
+
+  <!-- SECURITE -->
+  <div id="securite" class="section">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2>🦺 Sécurité & santé</h2>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Accident du travail : que faire ?<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>1. Prévenir immédiatement ton employeur ou son représentant.<br>
+        2. L'employeur remplit une déclaration d'accident du travail dans les <strong>48 heures</strong>.<br>
+        3. Tu conserves une copie de la déclaration.<br>
+        4. En cas de litige, tes délégués peuvent t'accompagner.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Signaler un danger : comment faire ?<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>Tu as le droit de signaler un danger <strong>sans crainte de représailles</strong>. Signale-le à ton supérieur et au CSE (ou à tes délégués). En cas de danger grave et imminent, tu peux exercer ton <strong>droit de retrait</strong> (article L4131-1 du Code du travail) : tu te retires de la situation sans que cela puisse être sanctionné.</p>
+        <div class="anonyme-box">
+          🛡️ <strong>Tu préfères signaler anonymement ?</strong> Utilise Bouclier Salarié : aucune trace, aucun lien avec ton compte.
+          <button class="btn anonyme small" style="margin-top:8px;display:block;" onclick="openBouclier()">Ouvrir Bouclier Salarié</button>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Risques psychosociaux : qui contacter ?<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>En cas de pression excessive, harcèlement ou conflit : contacte tes délégués (confidentialité garantie), le médecin du travail, ou la médecine du travail. L'employeur a une <strong>obligation légale</strong> de préserver ta santé mentale.</p>
+        <div class="anonyme-box">
+          🛡️ <strong>Tu n'oses pas en parler directement ?</strong> Bouclier Salarié te permet de signaler anonymement.
+          <button class="btn anonyme small" style="margin-top:8px;display:block;" onclick="openBouclier()">Ouvrir Bouclier Salarié</button>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">EPI : que doit fournir l'employeur ?<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>L'employeur doit fournir <strong>gratuitement</strong> les équipements de protection individuelle nécessaires et les remplacer quand ils sont usés. Si ce n'est pas le cas, signale-le à tes délégués : c'est une obligation légale (article L4122-1 du Code du travail).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMARCHES -->
+  <div id="demarches" class="section">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2>📋 Démarches administratives</h2>
+    <p style="font-size:12.5px;color:#666;margin-bottom:12px;">Modèles et liens officiels pour t'aider dans la vie quotidienne. Ces contenus sont mis à jour par tes délégués.</p>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">CAF : réclamation, recours, pièces<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p><strong>Réclamation :</strong> connecte-toi à Mon Compte sur caf.fr, ouvre « Contacter ma Caf » → « Déposer une réclamation ». Pour un envoi papier, conserve une copie datée et les pièces jointes.</p>
+        <p><strong>Modèle :</strong> indique tes coordonnées, référence dossier, prestation concernée, dates, blocage constaté, et demande précise. Utilise le générateur de courriers ci-contre.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">CPAM : remboursement, contestation<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>Pour contester un remboursement ou un refus : utilise la messagerie de ton compte ameli, ou adresse un courrier à ta caisse. Le générateur peut t'aider à rédiger. La CPAM s'engage à répondre sous 10 jours pour les réclamations en ligne.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Impôts : délai de paiement, remise gracieuse<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>En cas de difficulté à payer : demande un <strong>délai de paiement</strong> ou une <strong>remise gracieuse</strong> (article L247 du Livre des procédures fiscales). Structure ton courrier : objet clair avec numéro fiscal, rappel de la dette, description de la situation (perte d'emploi, maladie, séparation), demande chiffrée (remise partielle + échéancier), liste des pièces jointes.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">Mairie : attestation de domicile, état civil<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>La plupart des démarches se font en ligne sur service-public.gouv.fr ou auprès de ta mairie. Pour une attestation de domicile, présente un justificatif (facture, quittance).</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggle(this)">France Travail : réclamation, actualisation<span class="arrow">›</span></div>
+      <div class="accordion-content">
+        <p>Actualise ta situation chaque mois sur francetravail.fr. En cas de litige, contacte ton conseiller ou utilise la procédure de recours. Le recours gracieux doit être adressé au service chargé du suivi de la recherche d'emploi. Le générateur peut t'aider à écrire.</p>
+      </div>
+    </div>
+    <div class="notice">💡 Tu ne trouves pas ta démarche ? Signale-la à tes délégués : elle sera ajoutée.</div>
+  </div>
+
+  <!-- COURRIER -->
+  <div id="courrier" class="section">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2>✉️ Générateur de courriers</h2>
+    <p style="font-size:12.5px;color:#666;margin-bottom:8px;">Réponds aux questions, le courrier s'adapte automatiquement à l'organisme et au motif. Basé sur les modèles des sites officiels (service-public.gouv.fr, impots.gouv.fr, etc.).</p>
+    <div class="notice info">🔒 <strong>Anonymat :</strong> les informations que tu saisis ne sont envoyées à personne. Elles restent dans ton navigateur et disparaissent quand tu fermes l'onglet.</div>
+
+    <label>Quelle administration ?</label>
+    <select id="c-org" onchange="updateOrgFields()">
+      <option value="">— Choisir —</option>
+      <option value="CAF">CAF (Caisse d'allocations familiales)</option>
+      <option value="CPAM">CPAM (Assurance maladie)</option>
+      <option value="Impots">Impôts (centre des finances publiques)</option>
+      <option value="Mairie">Mairie</option>
+      <option value="FranceTravail">France Travail (Pôle emploi)</option>
+      <option value="Amende">Contestation amende / fourrière</option>
+      <option value="Autre">Autre administration</option>
+    </select>
+
+    <label>Quel est le problème ?</label>
+    <select id="c-problem">
+      <option value="">— Choisir —</option>
+      <option value="absence de réponse à ma demande">Pas de réponse à ma demande</option>
+      <option value="erreur de calcul ou montant incorrect">Montant incorrect / erreur de calcul</option>
+      <option value="refus de ma demande">Refus de ma demande</option>
+      <option value="retard de traitement">Retard de traitement</option>
+      <option value="demande de pièces justificatives">Demande de pièces justificatives</option>
+      <option value="difficulté de paiement">Difficulté de paiement</option>
+      <option value="autre motif">Autre</option>
+    </select>
+
+    <label>Depuis quand ? (date approximative)</label>
+    <input type="date" id="c-date">
+
+    <label>Qu'as-tu déjà fait ?</label>
+    <select id="c-done">
+      <option value="">— Choisir —</option>
+      <option value="un appel téléphonique">Appel téléphonique</option>
+      <option value="un email">Email</option>
+      <option value="un courrier">Courrier</option>
+      <option value="une visite sur place">Visite sur place</option>
+      <option value="plusieurs démarches déjà faites">Plusieurs démarches déjà faites</option>
+    </select>
+
+    <label>Que veux-tu obtenir ?</label>
+    <select id="c-goal">
+      <option value="">— Choisir —</option>
+      <option value="une réponse écrite">Une réponse écrite</option>
+      <option value="la correction de mon dossier">La correction de mon dossier</option>
+      <option value="un délai de paiement">Un délai de paiement</option>
+      <option value="un remboursement">Un remboursement</option>
+      <option value="une explication sur ma situation">Une explication sur ma situation</option>
+      <option value="une remise gracieuse">Une remise gracieuse</option>
+    </select>
+
+    <label>Ton prénom et nom (facultatif, mais recommandé)</label>
+    <input type="text" id="c-name" placeholder="Prénom Nom">
+
+    <label>Ton adresse (facultatif)</label>
+    <input type="text" id="c-address" placeholder="Adresse complète">
+
+    <label>Référence dossier / numéro fiscal / numéro de sécurité sociale (facultatif)</label>
+    <input type="text" id="c-ref" placeholder="Ex: 123456789">
+
+    <div id="org-extra" style="display:none;">
+      <label id="org-extra-label">Information complémentaire</label>
+      <input type="text" id="org-extra-input" placeholder="">
+    </div>
+
+    <button class="btn" onclick="generateLetter()">Générer mon courrier</button>
+
+    <div id="letter-output" class="letter-output" style="display:none;"></div>
+    <div id="letter-actions" style="display:none;margin-top:10px;">
+      <button class="btn small secondary" onclick="copyLetter()">📋 Copier le texte</button>
+      <button class="btn small secondary" onclick="printLetter()">🖨️ Imprimer</button>
+    </div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div id="contacts" class="section">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2>📞 Contacts délégués</h2>
+    <p style="font-size:12.5px;color:#666;margin-bottom:12px;">Qui contacter selon ton problème. Tes délégués sont là pour t'écouter et t'accompagner.</p>
+
+    <div id="contacts-list"></div>
+
+    <div style="margin-top:16px;">
+      <h3 style="font-size:14px;margin-bottom:6px;">Réunions syndicales</h3>
+      <p style="font-size:12.5px;color:#666;" id="reunions-text">Permanences : [à compléter par tes délégués]<br>Réunions ouvertes : [à compléter]</p>
+    </div>
+
+    <div class="anonyme-box" style="margin-top:16px;">
+      🛡️ <strong>Tu préfères signaler anonymement ?</strong> Bouclier Salarié est un outil 100% anonyme, sans lien avec ton compte.
+      <button class="btn anonyme small" style="margin-top:8px;display:block;" onclick="openBouclier()">Ouvrir Bouclier Salarié</button>
+    </div>
+  </div>
 </main>
 
+<!-- ADMIN -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-box">
+    <button class="close" onclick="closeAdmin()">✕</button>
+    <h2>⚙️ Administration</h2>
+    <p style="font-size:12.5px;color:#666;margin-bottom:10px;">Interface simple pour gérer partenaires, fiches droits, contacts, liens et sauvegarde.</p>
+
+    <div id="admin-login">
+      <label>Mot de passe</label>
+      <input type="password" id="admin-pass">
+      <button class="btn" onclick="loginAdmin()">Entrer</button>
+    </div>
+
+    <div id="admin-content" style="display:none;">
+      <div class="admin-section" style="border-top:none;margin-top:0;padding-top:0;">
+        <h3>🤝 Partenaires (affichage simplifié)</h3>
+        <label>Fonction / catégorie</label>
+        <input type="text" id="p-name" placeholder="Ex: Assurance auto">
+        <label>Catégorie</label>
+        <input type="text" id="p-cat" placeholder="Ex: Auto / mobilité">
+        <label>Adresse / localisation</label>
+        <input type="text" id="p-addr" placeholder="Ex: Centre-ville">
+        <label>Avantage proposé</label>
+        <input type="text" id="p-offer" placeholder="Ex: -10% sur la cotisation">
+        <label>Conditions (facultatif)</label>
+        <input type="text" id="p-cond" placeholder="Ex: Sur présentation du QR code">
+        <button class="btn" onclick="addPartner()">Ajouter le partenaire</button>
+        <div id="admin-partners" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>⚖️ Fiches droits personnalisées</h3>
+        <p style="font-size:11.5px;color:#666;margin-bottom:6px;">Pour ajouter un contenu spécifique à votre accord d'entreprise.</p>
+        <label>Titre</label>
+        <input type="text" id="d-title" placeholder="Ex: Prime d'ancienneté accord entreprise">
+        <label>Contenu</label>
+        <textarea id="d-content" rows="3" placeholder="Texte de la fiche..."></textarea>
+        <button class="btn" onclick="addDroit()">Ajouter la fiche</button>
+        <div id="admin-droits" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="admin-section">
+        <h3>📞 Contacts</h3>
+        <label>Téléphone délégué</label>
+        <input type="text" id="c-tel" placeholder="06.26.71.16.87">
+        <label>Email</label>
+        <input type="text" id="c-mail" placeholder="sud.industrie.ele89@gmail.com">
+        <label>Texte permanences / réunions</label>
+        <textarea id="c-reunions" rows="2" placeholder="Permanences : ...&#10;Réunions ouvertes : ..."></textarea>
+        <button class="btn" onclick="saveContacts()">Enregistrer les contacts</button>
+      </div>
+
+      <div class="admin-section">
+        <h3>🔗 Lien Bouclier Salarié</h3>
+        <p style="font-size:11.5px;color:#666;margin-bottom:6px;">URL de l'outil de signalement anonyme.</p>
+        <label>URL</label>
+        <input type="text" id="bouclier-url" placeholder="https://sudindustrieele89-bot.github.io/bouclier-salarie/">
+        <button class="btn" onclick="saveBouclier()">Enregistrer le lien</button>
+      </div>
+
+      <div class="admin-section">
+        <h3>💾 Sauvegarde</h3>
+        <p style="font-size:11.5px;color:#666;margin-bottom:6px;">Exporte tes données (partenaires, fiches, contacts, lien Bouclier) dans un fichier JSON.</p>
+        <button class="btn small secondary" onclick="exportData()">⬇️ Exporter</button>
+        <label style="margin-top:10px;">Importer un fichier</label>
+        <input type="file" id="import-file" accept=".json" onchange="importData(event)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Sud Industrie ELE89</strong> — Outil des délégués syndicaux<br>
+  Contenu sous la responsabilité du syndicat — Article L2142-6 du Code du travail<br>
+  <span style="opacity:.7;">Version de test — à ajuster avant publication</span>
+</footer>
+
 <script>
+  // ============ DONNÉES PAR DÉFAUT ============
   const DEFAULT_PARTNERS = [
-    {name:"[Exemple] Assurance auto / habitation", cat:"Assurance", addr:"Partenaire local à définir", offer:"-10% sur la cotisation", cond:"Sur présentation du QR code", tel:"06 00 00 00 00"},
-    {name:"[Exemple] Contrôle technique / Garage", cat:"Auto / mobilité", addr:"Partenaire local à définir", offer:"-10% sur le contrôle technique", cond:"Sur rendez-vous, présentation du QR code", tel:"06 00 00 00 00"},
-    {name:"[Exemple] Commerce alimentaire", cat:"Alimentation", addr:"Partenaire local à définir", offer:"-5% sur présentation du QR code", cond:"Sans minimum d'achat", tel:"06 00 00 00 00"},
-    {name:"[Exemple] Loisirs / Culture", cat:"Loisirs", addr:"Partenaire local à définir", offer:"Tarif réduit", cond:"Sur présentation du QR code", tel:"06 00 00 00 00"}
+    {name:"[Exemple] Assurance auto / habitation", cat:"Assurance", addr:"Partenaire local à définir", offer:"-10% sur la cotisation", cond:"Sur présentation du QR code"},
+    {name:"[Exemple] Contrôle technique / Garage", cat:"Auto / mobilité", addr:"Partenaire local à définir", offer:"-10% sur le contrôle technique", cond:"Sur rendez-vous, présentation du QR code"},
+    {name:"[Exemple] Commerce alimentaire", cat:"Alimentation", addr:"Partenaire local à définir", offer:"-5% sur présentation du QR code", cond:"Sans minimum d'achat"},
+    {name:"[Exemple] Loisirs / Culture", cat:"Loisirs", addr:"Partenaire local à définir", offer:"Tarif réduit", cond:"Sur présentation du QR code"}
   ];
 
-  let partners = JSON.parse(localStorage.getItem('sud89_partners') || 'null') || DEFAULT_PARTNERS;
+  const DEFAULT_CONTACTS = {
+    tel: "06.26.71.16.87",
+    mail: "sud.industrie.ele89@gmail.com",
+    reunions: "Permanences : [à compléter par tes délégués]\nRéunions ouvertes : [à compléter]"
+  };
 
+  const DEFAULT_BOUCLIER = "https://sudindustrieele89-bot.github.io/bouclier-salarie/";
+
+  let partners = JSON.parse(localStorage.getItem('sud89_partners') || 'null') || DEFAULT_PARTNERS;
+  let droitsCustom = JSON.parse(localStorage.getItem('sud89_droits') || '[]');
+  let contacts = JSON.parse(localStorage.getItem('sud89_contacts') || 'null') || DEFAULT_CONTACTS;
+  let bouclierUrl = localStorage.getItem('sud89_bouclier') || DEFAULT_BOUCLIER;
+
+  // ============ NAVIGATION ============
+  function show(id){
+    document.querySelectorAll('.section, #home').forEach(el=>{
+      el.classList.remove('active');
+      if(el.id==='home') el.style.display='none';
+    });
+    const target = document.getElementById(id);
+    if(id==='home'){ target.style.display='grid'; }
+    else { target.classList.add('active'); }
+    window.scrollTo(0,0);
+  }
+
+  function toggle(el){ el.parentElement.classList.toggle('open'); }
+
+  // ============ BOUCLIER ============
+  function openBouclier(){
+    window.open(bouclierUrl, '_blank', 'noopener');
+  }
+
+  function saveBouclier(){
+    const url = document.getElementById('bouclier-url').value.trim();
+    if(!url){ alert('URL obligatoire.'); return; }
+    bouclierUrl = url;
+    localStorage.setItem('sud89_bouclier', bouclierUrl);
+    alert('Lien Bouclier enregistré ✅');
+  }
+
+  function loadBouclierIntoAdmin(){
+    document.getElementById('bouclier-url').value = bouclierUrl;
+  }
+
+  // ============ PARTENAIRES ============
   function renderPartners(){
-    const grid = document.getElementById('partner-grid');
-    grid.innerHTML = '';
+    const list = document.getElementById('partners-list');
+    if(!list) return;
+    list.innerHTML = '';
     partners.forEach((p)=>{
-      const telLink = p.tel ? `<a class="tel" href="tel:${p.tel.replace(/\s/g,'')}">📞 ${p.tel}</a>` : '';
       const div = document.createElement('div');
       div.className='partner-card';
       div.innerHTML = `
         <h4>${p.name}</h4>
         <span class="tag">${p.cat}</span>
         <div class="offer">${p.offer}</div>
-        <div class="info">📍 ${p.addr}</div>
-        ${p.cond ? `<div class="info">ℹ️ ${p.cond}</div>` : ''}
-        ${telLink}
+        <div class="meta">📍 ${p.addr} ${p.cond?'— '+p.cond:''}</div>
       `;
-      grid.appendChild(div);
+      list.appendChild(div);
     });
   }
 
-  function enterLocalMode(){
-    document.body.classList.add('local-mode');
-  }
-  function exitLocalMode(){
-    document.body.classList.remove('local-mode');
-  }
-
-  // Défilement automatique en mode affichage local
-  let scrollTimer = null;
-  function startAutoScroll(){
-    stopAutoScroll();
-    scrollTimer = setInterval(()=>{
-      if(!document.body.classList.contains('local-mode')) return;
-      window.scrollBy(0, 1);
-      if((window.innerHeight + window.scrollY) >= document.body.scrollHeight){
-        window.scrollTo(0,0);
-      }
-    }, 40);
-  }
-  function stopAutoScroll(){
-    if(scrollTimer){ clearInterval(scrollTimer); scrollTimer=null; }
+  function renderAdminPartners(){
+    const box = document.getElementById('admin-partners');
+    if(!box) return;
+    box.innerHTML = '';
+    partners.forEach((p,i)=>{
+      const div = document.createElement('div');
+      div.style.cssText='padding:7px 0;border-bottom:1px solid #eee;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;align-items:center;';
+      div.innerHTML = `<span><strong>${p.name}</strong> — ${p.offer}</span><button class="btn small secondary" onclick="removePartner(${i})">Suppr.</button>`;
+      box.appendChild(div);
+    });
   }
 
-  // Observer le changement de classe
-  const observer = new MutationObserver(()=>{
-    if(document.body.classList.contains('local-mode')){ startAutoScroll(); }
-    else { stopAutoScroll(); }
-  });
-  observer.observe(document.body, {attributes:true, attributeFilter:['class']});
+  function addPartner(){
+    const name = document.getElementById('p-name').value.trim();
+    const cat = document.getElementById('p-cat').value.trim();
+    const addr = document.getElementById('p-addr').value.trim();
+    const offer = document.getElementById('p-offer').value.trim();
+    const cond = document.getElementById('p-cond').value.trim();
+    if(!name || !offer){ alert('Nom et avantage obligatoires.'); return; }
+    partners.push({name, cat:cat||'Divers', addr:addr||'—', offer, cond});
+    localStorage.setItem('sud89_partners', JSON.stringify(partners));
+    renderPartners(); renderAdminPartners();
+    document.getElementById('p-name').value='';
+    document.getElementById('p-cat').value='';
+    document.getElementById('p-addr').value='';
+    document.getElementById('p-offer').value='';
+    document.getElementById('p-cond').value='';
+    alert('Partenaire ajouté ✅');
+  }
 
+  function removePartner(i){
+    if(!confirm('Supprimer ce partenaire ?')) return;
+    partners.splice(i,1);
+    localStorage.setItem('sud89_partners', JSON.stringify(partners));
+    renderPartners(); renderAdminPartners();
+  }
+
+  // ============ DROITS CUSTOM ============
+  function renderDroitsCustom(){
+    const container = document.getElementById('droits');
+    if(!container) return;
+    container.querySelectorAll('.accordion[data-custom]').forEach(el=>el.remove());
+    const notice = container.querySelector('.notice.info');
+    droitsCustom.forEach((d)=>{
+      const acc = document.createElement('div');
+      acc.className='accordion';
+      acc.setAttribute('data-custom','1');
+      acc.innerHTML = `
+        <div class="accordion-header" onclick="toggle(this)">${d.title} <span class="badge-sud">accord entreprise</span><span class="arrow">›</span></div>
+        <div class="accordion-content"><p>${d.content}</p></div>
+      `;
+      container.insertBefore(acc, notice);
+    });
+    renderAdminDroits();
+  }
+
+  function renderAdminDroits(){
+    const box = document.getElementById('admin-droits');
+    if(!box) return;
+    box.innerHTML = '';
+    droitsCustom.forEach((d,i)=>{
+      const div = document.createElement('div');
+      div.style.cssText='padding:7px 0;border-bottom:1px solid #eee;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;align-items:center;';
+      div.innerHTML = `<span><strong>${d.title}</strong></span><button class="btn small secondary" onclick="removeDroit(${i})">Suppr.</button>`;
+      box.appendChild(div);
+    });
+  }
+
+  function addDroit(){
+    const title = document.getElementById('d-title').value.trim();
+    const content = document.getElementById('d-content').value.trim();
+    if(!title || !content){ alert('Titre et contenu obligatoires.'); return; }
+    droitsCustom.push({title, content});
+    localStorage.setItem('sud89_droits', JSON.stringify(droitsCustom));
+    renderDroitsCustom();
+    document.getElementById('d-title').value='';
+    document.getElementById('d-content').value='';
+    alert('Fiche ajoutée ✅');
+  }
+
+  function removeDroit(i){
+    if(!confirm('Supprimer cette fiche ?')) return;
+    droitsCustom.splice(i,1);
+    localStorage.setItem('sud89_droits', JSON.stringify(droitsCustom));
+    renderDroitsCustom();
+  }
+
+  // ============ CONTACTS ============
+  function renderContacts(){
+    const list = document.getElementById('contacts-list');
+    if(!list) return;
+    list.innerHTML = `
+      <div class="contact-row"><span>Délégué syndical Sud Industrie ELE89</span><a href="tel:${contacts.tel.replace(/\./g,'')}">${contacts.tel}</a></div>
+      <div class="contact-row"><span>Email</span><a href="mailto:${contacts.mail}">${contacts.mail}</a></div>
+      <div class="contact-row"><span>Urgence médicale</span><a href="tel:15">15</a></div>
+      <div class="contact-row"><span>Urgence sécurité</span><a href="tel:112">112</a></div>
+    `;
+    const rt = document.getElementById('reunions-text');
+    if(rt) rt.innerHTML = contacts.reunions.replace(/\n/g,'<br>');
+  }
+
+  function saveContacts(){
+    contacts.tel = document.getElementById('c-tel').value.trim() || DEFAULT_CONTACTS.tel;
+    contacts.mail = document.getElementById('c-mail').value.trim() || DEFAULT_CONTACTS.mail;
+    contacts.reunions = document.getElementById('c-reunions').value.trim() || DEFAULT_CONTACTS.reunions;
+    localStorage.setItem('sud89_contacts', JSON.stringify(contacts));
+    renderContacts();
+    alert('Contacts enregistrés ✅');
+  }
+
+  function loadContactsIntoAdmin(){
+    document.getElementById('c-tel').value = contacts.tel;
+    document.getElementById('c-mail').value = contacts.mail;
+    document.getElementById('c-reunions').value = contacts.reunions;
+  }
+
+  // ============ ADMIN ============
+  function openAdmin(){
+    document.getElementById('admin-panel').classList.add('active');
+    document.getElementById('admin-login').style.display='block';
+    document.getElementById('admin-content').style.display='none';
+  }
+  function closeAdmin(){ document.getElementById('admin-panel').classList.remove('active'); }
+  function loginAdmin(){
+    const p = document.getElementById('admin-pass').value;
+    if(p==='Sudele89'){
+      document.getElementById('admin-login').style.display='none';
+      document.getElementById('admin-content').style.display='block';
+      renderAdminPartners();
+      renderAdminDroits();
+      loadContactsIntoAdmin();
+      loadBouclierIntoAdmin();
+    } else { alert('Mot de passe incorrect'); }
+  }
+
+  // ============ EXPORT / IMPORT ============
+  function exportData(){
+    const data = {partners, droitsCustom, contacts, bouclierUrl};
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sud89-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(e){
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      try{
+        const data = JSON.parse(ev.target.result);
+        if(data.partners){ partners = data.partners; localStorage.setItem('sud89_partners', JSON.stringify(partners)); }
+        if(data.droitsCustom){ droitsCustom = data.droitsCustom; localStorage.setItem('sud89_droits', JSON.stringify(droitsCustom)); }
+        if(data.contacts){ contacts = data.contacts; localStorage.setItem('sud89_contacts', JSON.stringify(contacts)); }
+        if(data.bouclierUrl){ bouclierUrl = data.bouclierUrl; localStorage.setItem('sud89_bouclier', bouclierUrl); }
+        renderPartners(); renderDroitsCustom(); renderContacts(); renderAdminPartners(); renderAdminDroits(); loadContactsIntoAdmin(); loadBouclierIntoAdmin();
+        alert('Import réussi ✅');
+      }catch(err){ alert('Fichier invalide : '+err.message); }
+    };
+    reader.readAsText(file);
+  }
+
+  // ============ GENERATEUR COURRIER ============
+  function updateOrgFields(){
+    const org = document.getElementById('c-org').value;
+    const extra = document.getElementById('org-extra');
+    const label = document.getElementById('org-extra-label');
+    const input = document.getElementById('org-extra-input');
+    input.value = '';
+    if(org==='Amende'){
+      extra.style.display='block';
+      label.textContent = 'Immatriculation du véhicule / numéro d\'avis';
+      input.placeholder = 'Ex: AB-123-CD / avis n°...';
+    } else if(org==='Impots'){
+      extra.style.display='block';
+      label.textContent = 'Numéro fiscal';
+      input.placeholder = 'Ex: 1234567890123';
+    } else if(org==='CPAM'){
+      extra.style.display='block';
+      label.textContent = 'Numéro de sécurité sociale';
+      input.placeholder = 'Ex: 1 85 01 75 123 456 78';
+    } else {
+      extra.style.display='none';
+    }
+  }
+
+  function generateLetter(){
+    const org = document.getElementById('c-org').value;
+    const problem = document.getElementById('c-problem').value;
+    const date = document.getElementById('c-date').value;
+    const done = document.getElementById('c-done').value;
+    const goal = document.getElementById('c-goal').value;
+    const name = document.getElementById('c-name').value.trim() || '___________';
+    const addr = document.getElementById('c-address').value.trim() || '___________';
+    const ref = document.getElementById('c-ref').value.trim();
+    const extra = document.getElementById('org-extra-input').value.trim();
+
+    if(!org || !problem){ alert('Choisis au moins une administration et un problème.'); return; }
+
+    const today = new Date().toLocaleDateString('fr-FR');
+    const dateStr = date ? new Date(date).toLocaleDateString('fr-FR') : '___________';
+
+    let orgLabel='', objet='', corps='', demande='';
+
+    if(org==='CAF'){
+      orgLabel = "CAF (Caisse d'allocations familiales)";
+      objet = `Réclamation concernant ma demande — dossier ${ref || '___________'}`;
+      corps = `Je vous écris concernant ma situation auprès de la CAF. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà effectué la démarche suivante : "+done+". " : ""}Je souhaite que vous vérifiiez l'état de traitement de mon dossier et que vous me confirmiez les pièces éventuellement manquantes.`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir me répondre par écrit dans les meilleurs délais.`;
+    } else if(org==='CPAM'){
+      orgLabel = "CPAM (Assurance maladie)";
+      objet = `Réclamation — remboursement / contestation${ref ? ' — dossier '+ref : ''}`;
+      corps = `Je vous écris concernant ma situation auprès de la CPAM. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà effectué la démarche suivante : "+done+". " : ""}${extra ? "Numéro de sécurité sociale : "+extra+". " : ""}Je vous demande de bien vouloir procéder à une vérification de mon dossier.`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir me répondre par écrit.`;
+    } else if(org==='Impots'){
+      orgLabel = "Centre des finances publiques";
+      objet = `Demande de ${goal || 'délai de paiement'} — impôt sur le revenu${ref ? ' — réf. '+ref : ''}`;
+      corps = `Je me permets de solliciter votre bienveillance concernant ma situation fiscale. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà contacté vos services ("+done+"). " : ""}${extra ? "Numéro fiscal : "+extra+". " : ""}Ma situation financière actuelle ne me permet pas de faire face à cette somme sans mettre en péril mes charges essentielles (logement, alimentation, santé).`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir m'accorder ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir m'accorder un délai de paiement.`;
+    } else if(org==='Mairie'){
+      orgLabel = "Mairie";
+      objet = `${problem} — demande auprès de la mairie`;
+      corps = `Je vous écris concernant ma situation auprès de la mairie. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà effectué la démarche suivante : "+done+". " : ""}`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir me répondre par écrit.`;
+    } else if(org==='FranceTravail'){
+      orgLabel = "France Travail (Pôle emploi)";
+      objet = `Recours gracieux — ${problem}${ref ? ' — dossier '+ref : ''}`;
+      corps = `Je vous écris concernant ma situation auprès de France Travail. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà effectué la démarche suivante : "+done+". " : ""}Je conteste la décision prise à mon égard et sollicite un réexamen de ma situation.`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir me répondre par écrit dans un délai de 7 jours.`;
+    } else if(org==='Amende'){
+      orgLabel = "Service compétent (amende / fourrière)";
+      objet = `Contestation d'amende / mise en fourrière${extra ? ' — '+extra : ''}`;
+      corps = `Je vous écris pour contester la décision prise à mon encontre. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà effectué la démarche suivante : "+done+". " : ""}${extra ? "Immatriculation / référence : "+extra+". " : ""}Je conteste cette décision pour les motifs suivants et demande un réexamen de mon dossier.`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir procéder à l'annulation de cette décision et au remboursement le cas échéant.`;
+    } else {
+      orgLabel = "Administration concernée";
+      objet = `${problem} — demande`;
+      corps = `Je vous écris concernant ma situation. ${problem} depuis le ${dateStr}. ${done ? "J'ai déjà effectué la démarche suivante : "+done+". " : ""}`;
+      demande = goal ? `Aussi, je vous remercie de bien vouloir ${goal.toLowerCase()}.` : `Aussi, je vous remercie de bien vouloir me répondre par écrit.`;
+    }
+
+    const letter = `${name}
+${addr}
+
+À l'attention de : ${orgLabel}
+${ref ? 'Référence : ' + ref : ''}
+
+Fait le ${today}
+
+Objet : ${objet}
+
+Madame, Monsieur,
+
+${corps}
+
+${demande} Je reste à votre disposition pour tout complément d'information et vous prie de croire, Madame, Monsieur, à l'expression de mes salutations distinguées.
+
+${name}
+Signature :`;
+
+    const out = document.getElementById('letter-output');
+    out.textContent = letter;
+    out.style.display='block';
+    document.getElementById('letter-actions').style.display='block';
+    out.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  function copyLetter(){
+    const txt = document.getElementById('letter-output').textContent;
+    navigator.clipboard.writeText(txt).then(()=>alert('Courrier copié ✅'));
+  }
+  function printLetter(){
+    const txt = document.getElementById('letter-output').textContent;
+    const w = window.open('','_blank');
+    w.document.write('<pre style="font-family:Georgia,serif;font-size:14px;padding:20px;">'+txt+'</pre>');
+    w.document.close();
+    w.print();
+  }
+
+  // ============ INIT ============
   renderPartners();
+  renderDroitsCustom();
+  renderContacts();
+  document.getElementById('home').style.display='grid';
 </script>
 </body>
 </html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partenariats locaux — Sud Industrie ELE89</title>
+<style>
+  :root{
+    --sud-red:#c8102e;
+    --sud-yellow:#f5c400;
+    --sud-dark:#1a1a1a;
+    --sud-grey:#f4f4f4;
+    --sud-border:#e0e0e0;
+    --sud-green:#2e7d32;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--sud-grey);
+    color:var(--sud-dark);
+    line-height:1.5;
+    padding-bottom:60px;
+  }
+  header{
+    background:var(--sud-dark);
+    color:#fff;
+    padding:14px 18px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 10px rgba(0,0,0,.25);
+    border-bottom:3px solid var(--sud-yellow);
+  }
+  .header-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:0 auto;}
+  .logo-text{font-weight:800;font-size:15px;color:var(--sud-yellow);}
+  .logo-sub{font-size:11px;color:#ccc;}
+  .mode-btn{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+    color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;
+  }
+  .mode-btn:hover{background:rgba(255,255,255,.25);}
+
+  main{max-width:900px;margin:0 auto;padding:18px;}
+  h1{font-size:20px;margin-bottom:6px;}
+  .subtitle{font-size:13px;color:#666;margin-bottom:16px;}
+
+  .notice{
+    background:#fff8e1;border:1px solid #ffe082;color:#6d4c00;
+    padding:10px;border-radius:6px;font-size:12px;margin-bottom:16px;
+  }
+
+  .partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+
+  .partner-card{
+    background:#fff;border:1px solid var(--sud-border);border-radius:12px;padding:16px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+  }
+  .partner-card h4{font-size:15.5px;margin-bottom:4px;}
+  .partner-card .tag{
+    display:inline-block;background:var(--sud-grey);padding:2px 8px;
+    border-radius:10px;font-size:10.5px;margin-bottom:8px;
+  }
+  .partner-card .offer{color:var(--sud-green);font-weight:700;font-size:14.5px;margin:6px 0;}
+  .partner-card .info{font-size:12.5px;color:#555;margin:2px 0;}
+  .partner-card .tel{display:inline-block;margin-top:8px;color:var(--sud-red);font-weight:700;text-decoration:none;font-size:13px;}
+  .partner-card .tel:hover{text-decoration:underline;}
+
+  .back-link{
+    display:inline-block;margin-top:16px;color:var(--sud-red);font-weight:600;
+    text-decoration:none;font-size:13px;
+  }
+  .back-link:hover{text-decoration:underline;}
+
+  /* MODE AFFICHAGE LOCAL */
+  body.local-mode{background:#000;color:#fff;padding-bottom:0;overflow:hidden;}
+  body.local-mode header{display:none;}
+  body.local-mode main{max-width:100%;padding:20px 30px;}
+  body.local-mode h1, body.local-mode .subtitle, body.local-mode .notice, body.local-mode .back-link{display:none;}
+  body.local-mode .partner-grid{
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:18px;
+  }
+  body.local-mode .partner-card{
+    background:#111;border:2px solid var(--sud-yellow);color:#fff;
+    padding:20px;
+  }
+  body.local-mode .partner-card h4{color:var(--sud-yellow);font-size:17px;}
+  body.local-mode .partner-card .tag{background:#222;color:#ccc;}
+  body.local-mode .partner-card .offer{color:#66bb6a;font-size:16px;}
+  body.local-mode .partner-card .info{color:#ddd;}
+  body.local-mode .partner-card .tel{color:#ff8a80;}
+
+  .local-exit{
+    display:none;position:fixed;top:10px;right:10px;z-index:300;
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
+    color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;
+  }
+  body.local-mode .local-exit{display:block;}
+  .local-exit:hover{background:rgba(255,255,255,.25);}
+</style>
+</head>
+<body>
+
+<button class="local-exit" onclick="exitLocalMode()">✕ Quitter le mode affichage</button>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="logo-text">Sud Industrie ELE89</div>
+      <div class="logo-sub">Partenariats locaux</div>
+    </div>
+    <button class="mode-btn" onclick="enterLocalMode()">🖥️ Mode affichage local</button>
+  </div>
+</header>
+
+<main>
+  <h1>🤝 Partenariats locaux</h1>
+  <p class="subtitle">Des commerçants de la région qui te font un avantage. <strong>Ouvert à tous les collègues</strong>, pas seulement aux adhérents. Présente le QR code de l'outil ou dis que tu viens de la part de Sud Industrie ELE89.</p>
+
+  <div class="notice">
+    ⚠️ <strong>Exemples fictifs.</strong> Les fiches ci-dessous sont des exemples pour te montrer le format. Les vrais partenaires seront ajoutés au fur et à mesure par tes délégués.
+  </div>
+
+  <div class="partner-grid" id="partner-grid"></div>
+
+  <a href="index.html" class="back-link">← Retour à l'outil principal</a>
+</main>
+
+<script>
+  const DEFAULT_PARTNERS = [
+    {name:"[Exemple] Assurance auto / habitation", cat:"Assurance", addr:"Partenaire local à définir", offer:"-10% sur la cotisation", cond:"Sur présentation du QR code", tel:"06 00 00 00 00"},
+    {name:"[Exemple] Contrôle technique / Garage", cat:"Auto / mobilité", addr:"Partenaire local à définir", offer:"-10% sur le contrôle technique", cond:"Sur rendez-vous, présentation du QR code", tel:"06 00 00 00 00"},
+    {name:"[Exemple] Commerce alimentaire", cat:"Alimentation", addr:"Partenaire local à définir", offer:"-5% sur présentation du QR code", cond:"Sans minimum d'achat", tel:"06 00 00 00 00"},
+    {name:"[Exemple] Loisirs / Culture", cat:"Loisirs", addr:"Partenaire local à définir", offer:"Tarif réduit", cond:"Sur présentation du QR code", tel:"06 00 00 00 00"}
+  ];
+
+  let partners = JSON.parse(localStorage.getItem('sud89_partners') || 'null') || DEFAULT_PARTNERS;
+
+  function renderPartners(){
+    const grid = document.getElementById('partner-grid');
+    grid.innerHTML = '';
+    partners.forEach((p)=>{
+      const telLink = p.tel ? `<a class="tel" href="tel:${p.tel.replace(/\s/g,'')}">📞 ${p.tel}</a>` : '';
+      const div = document.createElement('div');
+      div.className='partner-card';
+      div.innerHTML = `
+        <h4>${p.name}</h4>
+        <span class="tag">${p.cat}</span>
+        <div class="offer">${p.offer}</div>
+        <div class="info">📍 ${p.addr}</div>
+        ${p.cond ? `<div class="info">ℹ️ ${p.cond}</div>` : ''}
+        ${telLink}
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function enterLocalMode(){
+    document.body.classList.add('local-mode');
+  }
+  function exitLocalMode(){
+    document.body.classList.remove('local-mode');
+  }
+
+  // Défilement automatique en mode affichage local
+  let scrollTimer = null;
+  function startAutoScroll(){
+    stopAutoScroll();
+    scrollTimer = setInterval(()=>{
+      if(!document.body.classList.contains('local-mode')) return;
+      window.scrollBy(0, 1);
+      if((window.innerHeight + window.scrollY) >= document.body.scrollHeight){
+        window.scrollTo(0,0);
+      }
+    }, 40);
+  }
+  function stopAutoScroll(){
+    if(scrollTimer){ clearInterval(scrollTimer); scrollTimer=null; }
+  }
+
+  // Observer le changement de classe
+  const observer = new MutationObserver(()=>{
+    if(document.body.classList.contains('local-mode')){ startAutoScroll(); }
+    else { stopAutoScroll(); }
+  });
+  observer.observe(document.body, {attributes:true, attributeFilter:['class']});
+
+  renderPartners();
+</script>
+</body>
+</html>
